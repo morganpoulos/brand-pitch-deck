@@ -1,0 +1,5 @@
+Hey {{first_name}}, it's {{persona_name}}. Congrats on your {{matchedBrand}} order!
+
+I added this one thing recently and… it really surprised me.
+
+You'll see what I mean: {{landing_url}}

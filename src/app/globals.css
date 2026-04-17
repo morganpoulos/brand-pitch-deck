@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f0f5ff;
+  --foreground: #111827;
+  --gimme-blue: #007BFF;
+  --gimme-blue-hover: #0069d9;
+  --gimme-bg-start: #f0f5ff;
+  --gimme-bg-end: #e8eefb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: linear-gradient(180deg, var(--gimme-bg-start) 0%, var(--gimme-bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}

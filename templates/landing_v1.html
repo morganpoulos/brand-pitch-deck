@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-gimme-shop-id="{{shopId}}">
+<head>
+  <link rel="icon" type="image/svg+xml" href="https://go.gimmeshopping.com/static/gimme-icon.svg">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="{{brandColor}}" />
+  <title>{{pageTitle}}</title>
+  <style>
+    :root {
+      --brand: {{brandColor}};
+      --brand-light: {{brandColorLight}};
+      --accent: {{accentColor}};
+      --ink: #000000;
+      --paper: #ffffff;
+      --card: #ffffff;
+      --muted: #737373;
+      --border: #ebe5de;
+      --shadow: 0 12px 32px rgba(0,0,0,.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --maxw: 800px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0 0 80px;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 'Georgia', 'Times New Roman', serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    .hero {
+      background: linear-gradient(180deg, var(--brand-light) 0%, var(--paper) 100%);
+      padding: 28px 20px 20px;
+    }
+    .hero-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .hero .dek {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .hero-byline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-byline > img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+    .hero-byline-text {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .9rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-byline-text strong { color: var(--ink); }
+    .byline-logo {
+      width: auto !important;
+      height: 20px !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      vertical-align: middle;
+    }
+
+    .congrats {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 16px auto 16px;
+      max-width: var(--maxw);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .congrats-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .congrats-text h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin: 0 0 2px;
+      color: var(--ink);
+    }
+    .congrats-text p {
+      font-size: .875rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .connection {
+      max-width: var(--maxw);
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .connection-card {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 20px 22px;
+    }
+    .connection-card h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .connection-card p {
+      font-size: .92rem;
+      color: var(--ink);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+    .connection-highlight {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--paper);
+      border: 1px solid var(--brand);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .testimonials {
+      max-width: var(--maxw);
+      margin: 28px auto 0;
+      padding: 0 20px;
+    }
+    .testimonials-header {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .testimonial-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .testimonial-quote {
+      font-size: .92rem;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .testimonial-author {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .section-header {
+      max-width: var(--maxw);
+      margin: 24px auto 0;
+      padding: 16px 20px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+    .section-header h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .brand-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 12px auto 0;
+      max-width: var(--maxw);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,.16);
+    }
+    .brand-image {
+      background: var(--paper);
+      overflow: hidden;
+      position: relative;
+    }
+    .brand-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform .3s;
+    }
+    .brand-card:hover .brand-image img {
+      transform: scale(1.02);
+    }
+    .brand-body {
+      padding: 18px;
+    }
+    .brand-body p {
+      margin: 0 0 14px;
+      line-height: 1.55;
+    }
+    .brand-why {
+      background: var(--brand-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+    }
+    .brand-why-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+    .brand-why p {
+      font-size: .9rem;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .brand-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 24px;
+      min-height: 48px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+      transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    .brand-cta:hover {
+      filter: brightness(.85);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      text-decoration: none;
+    }
+
+    .best-for-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+      border: 1px solid var(--brand);
+      color: #2e7d32;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .stars {
+      color: var(--accent);
+      letter-spacing: -1px;
+      font-size: 1rem;
+    }
+    .rating-score {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rating-count {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .85rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .feature-check {
+      color: var(--brand);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trust-icon {
+      font-size: .85rem;
+    }
+
+    .start-here {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin: 28px auto 0;
+      max-width: var(--maxw);
+      text-align: center;
+    }
+    .start-here h2 {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .start-here p {
+      font-size: .9rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+    .start-here .brand-cta {
+      display: inline-flex;
+      width: auto;
+      max-width: 320px;
+      padding: 16px 32px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -100px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.97);
+      border-top: 2px solid var(--brand);
+      box-shadow: 0 -8px 24px rgba(0,0,0,.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: bottom .25s ease;
+    }
+    .sticky-bar.show { bottom: 0; }
+    .sticky-text {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .sticky-text strong { color: var(--ink); }
+    .sticky-btn {
+      background: var(--brand);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      min-height: 48px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+      transition: background .15s, transform .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .sticky-btn:hover {
+      filter: brightness(.85);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+
+    @media (min-width: 600px) {
+      .hero h1 { font-size: 2.5rem; }
+      .wrap { padding: 0 24px; }
+    }
+  </style>
+  <script src="https://go.gimmeshopping.com/static/gimme-analytics.js" async></script>
+  <script src="https://go.gimmeshopping.com/static/gimme-promotions.js" async></script>
+</head>
+<body>
+  <header class="hero" role="banner"
+    data-gimme-event="Section Viewed"
+    data-gimme-shop-id="{{shopId}}"
+    data-gimme-trigger="view"
+    data-gimme-funnel-stage-level="1"
+    data-gimme-section-text="Hero">
+    <div class="hero-inner">
+      <h1>{{headline}}</h1>
+      <p class="dek">{{dek}}</p>
+      <div class="hero-byline">
+        <img src="https://go.gimmeshopping.com/static/persona-lena.png" alt="Lena" />
+        <div class="hero-byline-text">
+          Curated by <strong>Lena</strong> from <img class="byline-logo" src="https://go.gimmeshopping.com/static/gimme-wordmark-black.png" alt="Gimme" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="congrats"
+      data-gimme-event="Section Viewed"
+      data-gimme-shop-id="{{shopId}}"
+      data-gimme-trigger="view"
+      data-gimme-funnel-stage-level="1"
+      data-gimme-section-text="Congrats Callout">
+      <span class="congrats-emoji">🎉</span>
+      <div class="congrats-text">
+        <h2>{{desireExtensionTitle}}</h2>
+        <p>{{desireExtensionBody}}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="connection"
+    data-gimme-event="Section Viewed"
+    data-gimme-shop-id="{{shopId}}"
+    data-gimme-trigger="view"
+    data-gimme-funnel-stage-level="2"
+    data-gimme-section-text="The Connection">
+    <div class="connection-card">
+      <h2>{{connectionHeadline}}</h2>
+      <p>{{connectionBody}}</p>
+      <span class="connection-highlight">{{connectionHighlight}}</span>
+    </div>
+  </section>
+
+  <div class="section-header">
+    <div class="section-label">{{sectionLabel}}</div>
+    <h2>{{pitchedBrand}}</h2>
+  </div>
+
+  <article class="brand-card"
+    data-gimme-event="Section Viewed"
+    data-gimme-shop-id="{{shopId}}"
+    data-gimme-trigger="view"
+    data-gimme-funnel-stage-level="2"
+    data-gimme-section-text="{{pitchedBrand}}">
+    <a
+      href="{{pitchedBrandUrl}}"
+      target="_blank" rel="noopener"
+      style="text-decoration:none;"
+      data-gimme-cashback-link
+      data-gimme-event="CTA Clicked"
+      data-gimme-trigger="click"
+      data-gimme-funnel-stage-level="3"
+      data-gimme-shop-id="{{shopId}}"
+      data-gimme-cta-type="image"
+      data-gimme-cta-position="product-image"
+      data-gimme-cta-text="{{pitchedBrand}} Image">
+      <div class="brand-image">
+        <img
+          src="{{heroImageUrl}}"
+          alt="{{heroImageAlt}}"
+          loading="lazy" />
+      </div>
+    </a>
+    <div class="brand-body">
+      <span class="best-for-label">{{bestForLabel}}</span>
+      <div class="brand-meta">
+        <div class="brand-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-score">{{starRating}}</span>
+          <span class="rating-count">{{starRatingLabel}}</span>
+        </div>
+      </div>
+      <p>{{brandDescription}}</p>
+      <ul class="feature-list">
+{{featureBulletsHtml}}
+      </ul>
+      <div class="brand-why">
+        <div class="brand-why-label">Lena's note</div>
+        <p>{{lenasNote}}</p>
+      </div>
+      <div class="trust-row">
+{{trustSignalsHtml}}
+      </div>
+      <a class="brand-cta"
+        href="{{pitchedBrandUrl}}"
+        target="_blank" rel="noopener"
+        data-gimme-cashback-link
+        data-gimme-event="CTA Clicked"
+        data-gimme-trigger="click"
+        data-gimme-funnel-stage-level="3"
+        data-gimme-shop-id="{{shopId}}"
+        data-gimme-cta-type="primary"
+        data-gimme-cta-position="product-card"
+        data-gimme-cta-text="{{ctaText}}">
+{{ctaText}} →</a>
+    </div>
+  </article>
+
+  <section class="testimonials"
+    data-gimme-event="Section Viewed"
+    data-gimme-shop-id="{{shopId}}"
+    data-gimme-trigger="view"
+    data-gimme-funnel-stage-level="2"
+    data-gimme-section-text="Testimonials">
+    <h2 class="testimonials-header">What people are saying</h2>
+    <div class="testimonial-list">
+{{testimonialsHtml}}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="start-here"
+      data-gimme-event="Section Viewed"
+      data-gimme-shop-id="{{shopId}}"
+      data-gimme-trigger="view"
+      data-gimme-funnel-stage-level="3"
+      data-gimme-section-text="Start Here">
+      <h2>{{startHereTitle}}</h2>
+      <p>{{startHereDescription}}</p>
+      <a class="brand-cta"
+        href="{{pitchedBrandUrl}}"
+        target="_blank" rel="noopener"
+        data-gimme-cashback-link
+        data-gimme-event="CTA Clicked"
+        data-gimme-trigger="click"
+        data-gimme-funnel-stage-level="3"
+        data-gimme-shop-id="{{shopId}}"
+        data-gimme-cta-type="primary"
+        data-gimme-cta-position="start-here"
+        data-gimme-cta-text="{{finalCtaText}}">
+{{finalCtaText}} →</a>
+    </div>
+  </div>
+
+  <div class="sticky-bar" role="region" aria-label="Sticky purchase bar">
+    <span class="sticky-text">Lena's pick for you:</span>
+    <a class="sticky-btn"
+      href="{{pitchedBrandUrl}}"
+      target="_blank" rel="noopener"
+      data-gimme-cashback-link
+      data-gimme-event="CTA Clicked"
+      data-gimme-trigger="click"
+      data-gimme-funnel-stage-level="3"
+      data-gimme-shop-id="{{shopId}}"
+      data-gimme-cta-type="sticky"
+      data-gimme-cta-position="sticky"
+      data-gimme-cta-text="{{stickyCtaText}}">
+{{stickyCtaText}} →</a>
+  </div>
+
+  <div style="height: 40px;"></div>
+
+  <script>
+    (function(){
+      const bar = document.querySelector('.sticky-bar');
+      let shown = false;
+      const onScroll = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (!shown && y > 600) {
+          shown = true;
+          if (bar) bar.classList.add('show');
+        }
+      };
+      document.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

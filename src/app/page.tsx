@@ -13,6 +13,12 @@ function safeHostname(url: string): string {
   }
 }
 
+function normalizeUrl(url: string): string {
+  if (!url) return "";
+  if (/^https?:\/\//i.test(url)) return url;
+  return `https://${url}`;
+}
+
 export default function Home() {
   const [pitchedBrand, setPitchedBrand] = useState("");
   const [pitchedBrandUrl, setPitchedBrandUrl] = useState("");
@@ -35,7 +41,7 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           pitchedBrand: pitchedBrand.trim(),
-          pitchedBrandUrl: pitchedBrandUrl.trim() || undefined,
+          pitchedBrandUrl: normalizeUrl(pitchedBrandUrl.trim()) || undefined,
         }),
       });
 
@@ -98,7 +104,7 @@ export default function Home() {
             className="flex-1 rounded-full border border-blue-200 bg-white px-5 py-3 text-sm text-gray-900 placeholder:text-gray-400 shadow-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
           <input
-            type="url"
+            type="text"
             value={pitchedBrandUrl}
             onChange={(e) => setPitchedBrandUrl(e.target.value)}
             placeholder="Website URL (optional)"

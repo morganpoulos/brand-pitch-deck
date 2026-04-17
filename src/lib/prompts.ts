@@ -849,6 +849,7 @@ HOW ADS AND MARKETERS TEXT (NEVER DO THIS):
 - Words like: brand, product, recommendation, discovery, match, curated, wellness, beauty, skincare, supplement, or any product-type word
 - Emojis — zero. Real people texting about something interesting don't use emojis.
 - More than 1 exclamation mark total
+- Lazy link CTAs like "just look:" or "take a look:" — use something with more intention like "You'll see what I mean:" or "See this first:"
 
 THE MOST IMPORTANT RULE:
 Your friend should finish reading your text and have absolutely NO IDEA what you're talking about. They should just know it's something and they need to click the link to find out. If they can guess what it is from your text, you failed.
@@ -856,7 +857,7 @@ Your friend should finish reading your text and have absolutely NO IDEA what you
 FORMAT (3 short paragraphs, separated by blank lines):
 - First: Say hey, mention that they just placed their ${matchedBrandName} order, start the tease
 - Second: ONE short sentence — max 12 words. Promise a positive result without explaining. "honestly… it really surprised me." or "it changed more than I expected." Keep it punchy. NEVER a run-on sentence.
-- Third: A casual nudge + {{landing_url}} — like "you'll see what I mean:" or "just look:" — the way you'd actually drop a link to a friend
+- Third: A short lead-in + {{landing_url}}. Good lead-ins: "You'll see what I mean:", "See this first:", "Check it out:". NEVER use "just look:" — that's lazy and generic.
 
 Use these placeholders exactly: {{first_name}}, {{persona_name}}, {{matchedBrand}}, {{landing_url}}
 
